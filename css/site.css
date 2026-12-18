@@ -334,19 +334,19 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Sanctuary (intro): the gold church and its doors ----------
-   intro.js sets on .sanctuary-stage: --fade (wordmark), --scale (camera push),
-   --door (0 closed → 1 open), --light (bloom), --out (stage fade). */
+   intro.js writes inline styles as you scroll: .scene transform (camera push), the doors'
+   rotateY (open), .light opacity (bloom), the stage's opacity (fade out), and the opacity
+   of .dust, the wordmark and the scroll cue (fade). The values below are the at-rest state. */
 .no-intro .sanctuary { display: none; }
 .sanctuary { position: relative; height: 320vh; }
 .sanctuary-stage {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   display: grid; place-items: center;
-  opacity: var(--out, 1);
   background: radial-gradient(110% 70% at 50% 92%, #17120a 0%, var(--bg) 62%);
 }
 .scene {
   position: relative; width: min(68vh, 88vw); aspect-ratio: 1; margin-top: -13vh;
-  transform: scale(var(--scale, 1)); transform-origin: 50% 78.3%;
+  transform-origin: 50% 78.3%;
 }
 .church { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .church .line { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -371,14 +371,14 @@ button { font: inherit; color: inherit; }
 .door::before, .door::after { content: ''; position: absolute; left: 20%; right: 20%; border: 1px solid rgba(210, 163, 23, .38); }
 .door::before { top: 30%; bottom: 9%; }
 .door::after { top: 13%; height: 11%; }
-.door-left { left: 0; transform-origin: 0 50%; transform: rotateY(calc(var(--door, 0) * -104deg)); }
-.door-right { right: 0; transform-origin: 100% 50%; transform: rotateY(calc(var(--door, 0) * 104deg)); }
+.door-left { left: 0; transform-origin: 0 50%; }
+.door-right { right: 0; transform-origin: 100% 50%; }
 .handle { position: absolute; top: 57%; width: 3px; height: 9%; background: var(--gold); border-radius: 2px; }
 .door-left .handle { right: 9%; }
 .door-right .handle { left: 9%; }
 
 .light {
-  position: absolute; inset: 0; pointer-events: none; opacity: var(--light, 0);
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background: radial-gradient(circle at 50% 60%, #fffcf4 0%, #fbefcc 18%, rgba(240, 205, 110, .78) 40%, rgba(210, 163, 23, .3) 62%, rgba(10, 9, 7, 0) 85%);
 }
 .light::after {
@@ -388,7 +388,7 @@ button { font: inherit; color: inherit; }
   mask-image: radial-gradient(ellipse 45% 70% at 50% 60%, #000 0%, transparent 75%);
 }
 
-.dust { position: absolute; inset: 0; pointer-events: none; opacity: var(--fade, 1); }
+.dust { position: absolute; inset: 0; pointer-events: none; }
 .dust span {
   position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%;
   background: var(--gold-soft); opacity: 0; animation: dust var(--t) linear var(--w) infinite;
@@ -396,7 +396,7 @@ button { font: inherit; color: inherit; }
 @keyframes dust { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: .55; } 100% { opacity: 0; transform: translateY(-140px); } }
 
 .sanctuary-wordmark {
-  position: absolute; left: 0; right: 0; bottom: calc(8vh + 34px); text-align: center; opacity: var(--fade, 1);
+  position: absolute; left: 0; right: 0; bottom: calc(8vh + 34px); text-align: center;
   pointer-events: none;
 }
 .wordmark-main {
@@ -409,7 +409,7 @@ button { font: inherit; color: inherit; }
 }
 .scroll-cue {
   position: absolute; left: 0; right: 0; bottom: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  font: 500 .66rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); opacity: var(--fade, 1);
+  font: 500 .66rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--muted);
 }
 .scroll-cue i { width: 1px; height: 34px; background: linear-gradient(var(--gold), transparent); animation: cue 2.2s var(--ease) infinite; transform-origin: top; }
 @keyframes cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
