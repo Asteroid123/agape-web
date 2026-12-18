@@ -188,12 +188,12 @@ button { font: inherit; color: inherit; }
 .ess-cell #next-gathering { display: flex; flex-direction: column; gap: 10px; }
 .ess-label { display: flex; align-items: center; gap: 12px; font: 600 .7rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 .ess-value { color: var(--ivory); font-size: 1.02rem; line-height: 1.5; }
-.ess-link {
-  display: inline-flex; gap: 10px; margin-top: auto; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+.mini-link {
+  display: inline-flex; gap: 10px; margin-top: auto; padding: 9px 0 7px; border-bottom: 1px solid var(--line);
   font: 600 .7rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ivory); text-decoration: none;
   transition: color .3s, border-color .3s;
 }
-.ess-link:hover { color: var(--gold); border-color: var(--gold); }
+.mini-link:hover { color: var(--gold); border-color: var(--gold); }
 /* Welcome */
 .welcome-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: end; }
 .welcome-copy p + p { margin-top: 22px; }
@@ -235,8 +235,7 @@ button { font: inherit; color: inherit; }
 .time-dash { margin: 0 .18em; color: var(--gold); }
 .time-name { font: 400 1.6rem/1.3 var(--serif); font-style: italic; color: var(--ivory); }
 .time-note { margin-top: 8px; color: var(--muted); }
-.gatherings-place { display: flex; align-items: center; gap: 14px; margin-top: 36px; color: var(--muted); font-size: .95rem; }
-.pin { width: 10px; height: 10px; border: 1px solid var(--gold); transform: rotate(45deg); flex: none; }
+.time-actions { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; }
 
 /* Watch */
 .watch-player {
