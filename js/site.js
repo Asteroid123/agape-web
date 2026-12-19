@@ -1,4 +1,4 @@
-/* Page behaviour: header, mobile menu, reveal-on-scroll, next-gathering line, year. */
+/* Page behaviour: header, mobile menu, reveal-on-scroll, next-gathering line, beliefs, year. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -50,7 +50,7 @@
     var lang = window.AgapeI18n ? window.AgapeI18n.current() : 'ro';
     var now = new Date();
     var g = window.AgapeGatherings.nextGathering(now);
-    var time = g.id === 'fri' ? '19:30' : '17:30';
+    var time = window.AgapeGatherings.GATHERINGS.filter(function (x) { return x.id === g.id; })[0].start;
     var label = lang === 'ro' ? 'Următoarea întâlnire' : 'Next gathering';
     var when = window.AgapeGatherings.formatCountdown(g.live ? 0 : g.start - now, lang);
     nextEl.innerHTML = '<span class="ess-label"><i class="live-dot" aria-hidden="true"></i>' + label + '</span> ' +
@@ -62,6 +62,21 @@
   renderNext();
   setInterval(renderNext, 30000);
   document.addEventListener('agape:lang', renderNext);
+
+  // What we believe: open on desktop, tap a title to open it on phones (all open without JS).
+  var beliefs = document.querySelectorAll('#beliefs details');
+  var phone = window.matchMedia('(max-width: 760px)');
+  function syncBeliefs() {
+    for (var b = 0; b < beliefs.length; b++) {
+      beliefs[b].open = !phone.matches;
+      beliefs[b].querySelector('summary').tabIndex = phone.matches ? 0 : -1;
+    }
+  }
+  for (var s = 0; s < beliefs.length; s++) {
+    beliefs[s].querySelector('summary').addEventListener('click', function (e) { if (!phone.matches) e.preventDefault(); });
+  }
+  syncBeliefs();
+  if (phone.addEventListener) phone.addEventListener('change', syncBeliefs); else phone.addListener(syncBeliefs);
 
   var years = document.querySelectorAll('.year');
   for (var y = 0; y < years.length; y++) years[y].textContent = new Date().getFullYear();

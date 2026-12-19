@@ -4,7 +4,7 @@
   'use strict';
 
   var GATHERINGS = [
-    { id: 'fri', weekday: 5, start: '19:30', end: '21:00' },
+    { id: 'fri', weekday: 5, start: '20:00', end: '21:30' },
     { id: 'sun', weekday: 0, start: '17:30', end: '20:00' }
   ];
 
