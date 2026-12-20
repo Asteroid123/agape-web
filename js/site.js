@@ -54,7 +54,7 @@
     var label = lang === 'ro' ? 'Următoarea întâlnire' : 'Next gathering';
     var when = window.AgapeGatherings.formatCountdown(g.live ? 0 : g.start - now, lang);
     nextEl.innerHTML = '<span class="ess-label"><i class="live-dot" aria-hidden="true"></i>' + label + '</span> ' +
-      '<span class="ess-value">' + DAY[g.id][lang] + ', ' + time + ' &mdash; ' + when + '</span>';
+      '<span class="ess-value">' + DAY[g.id][lang] + ', ' + time + '</span> <span class="ess-when">' + when + '</span>';
     nextEl.parentNode.classList.toggle('is-live', g.live);
     var cards = document.querySelectorAll('[data-gathering]');
     for (var i = 0; i < cards.length; i++) cards[i].classList.toggle('is-next', cards[i].getAttribute('data-gathering') === g.id);

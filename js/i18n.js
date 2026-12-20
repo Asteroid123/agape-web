@@ -24,8 +24,30 @@
       toggles[k].textContent = current === 'ro' ? 'EN' : 'RO';
       toggles[k].setAttribute('aria-label', current === 'ro' ? 'Switch to English' : 'Schimbă în română');
     }
+    keepLastWordsTogether();
     try { localStorage.setItem(KEY, current); } catch (e) { /* private mode */ }
     document.dispatchEvent(new CustomEvent('agape:lang', { detail: { lang: current } }));
+  }
+
+  // No word left alone on the last line: the last space of each sentence block becomes a no-break space.
+  // Only running text; labels, headings and links are short and stay as written.
+  var GLUE = '.lead, .welcome-copy > p:not(.charity-id), .section-head-split > p, .time-name, .time-note, .ministry p, .belief-list p, .expect p, .verse-text, .contact-hint';
+  function keepLastWordsTogether() {
+    var els = document.querySelectorAll(GLUE);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (/\u00a0\S+\s*$/.test(el.textContent)) continue; // already together
+      var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) nodes.push(n);
+      var seenWord = false;
+      outer: for (var k = nodes.length - 1; k >= 0; k--) {
+        var d = nodes[k].data;
+        for (var c = d.length - 1; c >= 0; c--) {
+          if (d[c] === ' ' && seenWord) { nodes[k].data = d.slice(0, c) + '\u00a0' + d.slice(c + 1); break outer; }
+          if (/\S/.test(d[c])) seenWord = true;
+        }
+      }
+    }
   }
 
   var stored = null;

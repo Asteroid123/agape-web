@@ -38,6 +38,8 @@ a { color: inherit; }
 h1, h2, h3, p, figure, ol, ul { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 address { font-style: normal; }
+p, li, address, .verse-text { text-wrap: pretty; }
+h3 { text-wrap: balance; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--gold); color: var(--bg); }
 :focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
@@ -188,6 +190,7 @@ button { font: inherit; color: inherit; }
 .ess-cell #next-gathering { display: flex; flex-direction: column; gap: 10px; }
 .ess-label { display: flex; align-items: center; gap: 12px; font: 600 .7rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 .ess-value { color: var(--ivory); font-size: 1.02rem; line-height: 1.5; }
+.ess-when { margin-top: -6px; color: var(--muted); font-size: .92rem; line-height: 1.4; }
 .mini-link {
   display: inline-flex; gap: 10px; margin-top: auto; padding: 9px 0 7px; border-bottom: 1px solid var(--line);
   font: 600 .7rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ivory); text-decoration: none;
@@ -479,6 +482,10 @@ button { font: inherit; color: inherit; }
   .menu-open { overflow: hidden; }
   .belief-list { grid-template-columns: 1fr 1fr; }
 }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .ministry, .ministry:nth-child(2) { grid-column: span 3; }
+  .ministry-lg { grid-column: span 6; aspect-ratio: 16 / 9; }
+}
 @media (max-width: 760px) {
   .welcome-grid, .section-head-split, .visit-grid, .footer-grid, .times { grid-template-columns: 1fr; }
   .essentials { grid-template-columns: 1fr; }
@@ -516,6 +523,8 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 420px) {
   .time-hours { font-size: 2.7rem; }
+  .ministry h3 { font-size: 1.2rem; letter-spacing: .08em; }
+  .belief-list h3 { font-size: 1rem; letter-spacing: .12em; }
   .eyebrow { letter-spacing: .24em; }
   .btn { letter-spacing: .16em; padding-inline: 20px; }
 }
