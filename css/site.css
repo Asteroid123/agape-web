@@ -219,11 +219,8 @@ button { font: inherit; color: inherit; }
   position: relative; margin: clamp(72px, 9vw, 140px) auto 0; width: min(1480px, 100% - 2 * var(--gutter));
   aspect-ratio: 21 / 9; overflow: hidden;
 }
-.verse-figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(.82) contrast(1.05); }
-.verse-figure::before {
-  content: ''; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(90deg, rgba(10, 9, 7, .9) 0%, rgba(10, 9, 7, .55) 45%, rgba(10, 9, 7, .1) 100%);
-}
+.verse-figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.verse-figure::before { content: ''; position: absolute; inset: 0; z-index: 1; }
 .verse-figure::after {
   content: ''; position: absolute; inset: 18px; z-index: 2; border: 1px solid var(--line); pointer-events: none;
 }
@@ -261,7 +258,7 @@ button { font: inherit; color: inherit; }
 }
 .watch-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .watch-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.watch-facade img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75) brightness(.55); transition: transform 1.2s var(--ease), filter .6s; }
+.watch-facade img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.95) brightness(.62) sepia(.12); transition: transform 1.2s var(--ease), filter .6s; }
 .watch-facade:hover img { transform: scale(1.03); filter: saturate(.9) brightness(.65); }
 .watch-play {
   position: absolute; left: 50%; top: 50%; width: clamp(76px, 9vw, 120px); aspect-ratio: 1; transform: translate(-50%, -50%);
@@ -280,9 +277,9 @@ button { font: inherit; color: inherit; }
 .ministry { position: relative; grid-column: span 2; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-3); }
 .ministry-lg { grid-column: span 4; aspect-ratio: auto; }
 .ministry:nth-child(2) { grid-column: span 2; }
-.ministry img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: transform 1.4s var(--ease), filter .8s; }
-.ministry::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 9, 7, .94) 8%, rgba(10, 9, 7, .2) 55%, rgba(10, 9, 7, .05)); }
-.ministry:hover img { transform: scale(1.05); filter: saturate(1); }
+.ministry img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.ministry::after { content: ''; position: absolute; inset: 0; }
+.ministry:hover img { transform: scale(1.05); }
 .ministry-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: clamp(22px, 2.6vw, 36px); }
 .ministry-num { font: 300 .8rem/1 var(--display); letter-spacing: .14em; color: var(--gold); }
 .ministry h3 { margin: 12px 0 8px; font: 300 clamp(1.35rem, 2vw, 1.8rem)/1.1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ivory); }
@@ -291,8 +288,8 @@ button { font: inherit; color: inherit; }
 /* Gallery */
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(180px, 22vw, 300px); gap: clamp(10px, 1.2vw, 18px); }
 .g-item { overflow: hidden; background: var(--bg-3); }
-.g-item img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform 1.4s var(--ease), filter .8s; }
-.g-item:hover img { transform: scale(1.04); filter: saturate(1); }
+.g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.g-item:hover img { transform: scale(1.04); }
 .g-wide { grid-column: span 2; grid-row: span 2; }
 .g-tall { grid-row: span 2; }
 .g-wide2 { grid-column: span 3; }
@@ -402,6 +399,38 @@ button { font: inherit; color: inherit; }
 .watch.tone-arch::before { background: var(--walnut); }
 .life.tone-arch::before { background: var(--cream); }
 .charity-strip.tone-arch::before { background: var(--bg); }
+
+/* Soft cards instead of hairline boxes. */
+.tone-light .essentials, .tone-light .times, .tone-light .contact-grid, .tone-light .belief-list {
+  background: transparent; border: 0; gap: clamp(10px, 1.4vw, 18px);
+}
+.tone-light .ess-cell, .tone-light .time-card, .tone-light .contact-card, .tone-light .belief-list li {
+  background-color: var(--card);
+  /* the light follows the pointer across a card (site.js sets --mx / --my) */
+  background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, -60%), rgba(255, 232, 178, .55), transparent 62%);
+  box-shadow: var(--lift);
+  transition: background-color .5s var(--ease), box-shadow .5s var(--ease), transform .5s var(--ease);
+}
+.tone-light .ess-cell { background-color: rgba(255, 252, 245, .78); }
+.tone-light .time-card:hover, .tone-light .contact-card:hover { background-color: #fffcf5; transform: translateY(-3px); }
+.tone-light .place-card {
+  border-color: var(--line);
+  background: radial-gradient(120% 80% at 70% 20%, #fffaf0, var(--card) 70%);
+  box-shadow: var(--lift);
+}
+.tone-light .place-copy { background: linear-gradient(to top, var(--card) 55%, rgba(251, 247, 239, 0)); }
+
+/* Warm photos: natural colour, warm brown veils only where text sits. */
+.verse-figure::before { background: linear-gradient(90deg, rgba(33, 22, 10, .86) 0%, rgba(33, 22, 10, .45) 45%, rgba(33, 22, 10, .04) 100%); }
+.ministry::after { background: linear-gradient(to top, rgba(33, 22, 10, .9) 8%, rgba(33, 22, 10, .22) 55%, rgba(33, 22, 10, 0)); }
+/* Every photo opens like the doors, from the middle outwards, as it comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .verse-figure.reveal img, .js .ministry.reveal img, .js .g-item.reveal img {
+    clip-path: inset(0 50% 0 50%);
+    transition: clip-path 1.5s var(--ease) .15s, transform 1.4s var(--ease);
+  }
+  .js .reveal.is-in img { clip-path: inset(0 0 0 0); }
+}
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line-soft); padding-top: clamp(56px, 7vw, 96px); font-size: .95rem; }
@@ -560,7 +589,8 @@ button { font: inherit; color: inherit; }
   .ess-next { padding-block: 22px; }
   .section-head-split > p { justify-self: start; }
   .verse-figure { aspect-ratio: 4 / 5; width: 100%; }
-  .verse-figure::before { background: linear-gradient(to top, rgba(10, 9, 7, .95) 10%, rgba(10, 9, 7, .45) 60%, rgba(10, 9, 7, .15)); }
+  .verse-figure::before { background: linear-gradient(to top, rgba(33, 22, 10, .95) 10%, rgba(33, 22, 10, .45) 60%, rgba(33, 22, 10, .12)); }
+  .tone-light .essentials, .tone-light .times, .tone-light .contact-grid, .tone-light .belief-list { gap: 8px; }
   .verse { top: auto; bottom: 40px; transform: none; max-width: none; right: 28px; }
   /* Community and Gallery: one row you swipe, the next card peeking in */
   .ministries, .gallery-grid {
