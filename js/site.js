@@ -1,4 +1,4 @@
-/* Page behaviour: header, mobile menu, reveal-on-scroll, next-gathering line, beliefs, year. */
+/* Page behaviour: header (tone follows the page), pointer light on cards, mobile menu, reveal-on-scroll, next-gathering line, beliefs, year. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -18,6 +18,37 @@
   new MutationObserver(syncHeader).observe(body, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('scroll', syncHeader, { passive: true });
   syncHeader();
+
+  // Header tone follows the section under it: a thin band in the middle of the header is watched,
+  // and a light section (or the intro once its light has flooded in) turns the header to daylight.
+  if (header && 'IntersectionObserver' in window) {
+    var zones = document.querySelectorAll('#sanctuary, main > section, main.page, .site-footer');
+    var toneIo = null;
+    var watchTone = function () {
+      if (toneIo) toneIo.disconnect();
+      toneIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) header.classList.toggle('on-light', en.target.classList.contains('tone-light') || en.target.id === 'sanctuary');
+        });
+      }, { rootMargin: '-38px 0px ' + -(window.innerHeight - 40) + 'px 0px' });
+      zones.forEach(function (z) { toneIo.observe(z); });
+    };
+    watchTone();
+    var toneT;
+    window.addEventListener('resize', function () { clearTimeout(toneT); toneT = setTimeout(watchTone, 200); });
+  }
+
+  // Light follows the pointer on cards (mouse and trackpad only); each card restyles only itself.
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.tone-light .ess-cell, .tone-light .time-card, .tone-light .contact-card, .tone-light .belief-list li').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+      });
+      c.addEventListener('pointerleave', function () { c.style.removeProperty('--mx'); c.style.removeProperty('--my'); });
+    });
+  }
 
   // Mobile menu.
   function setMenu(open) {

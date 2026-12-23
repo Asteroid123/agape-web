@@ -142,6 +142,12 @@ button { font: inherit; color: inherit; }
   backdrop-filter: blur(14px) saturate(1.2);
   border-bottom-color: var(--line-soft);
 }
+/* Over cream and sand sections the header (and the phone menu inside it) turns to daylight. */
+.site-header.on-light {
+  --bg: var(--cream); --ivory: var(--ink); --text: rgba(29, 24, 18, .84);
+  --gold: var(--bronze); --line: rgba(125, 92, 12, .32); --line-soft: rgba(29, 24, 18, .12);
+}
+.site-header.on-light.is-solid { background: rgba(246, 239, 227, .86); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand img { width: 26px; height: auto; }
 .brand-word { font: 300 1.15rem/1 var(--display); letter-spacing: .42em; color: var(--ivory); }
