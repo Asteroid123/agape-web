@@ -31,7 +31,7 @@
 
   // No word left alone on the last line: the last space of each sentence block becomes a no-break space.
   // Only running text; labels, headings and links are short and stay as written.
-  var GLUE = '.lead, .welcome-copy > p:not(.charity-id), .section-head-split > p, .time-name, .time-note, .ministry p, .belief-list p, .expect p, .verse-text, .contact-hint';
+  var GLUE = '.lead, .welcome-copy > p:not(.charity-id), .section-head-split > p, .time-name, .time-note, .ministry p, .belief-list p, .expect p, .verse-text, .contact-hint, .page-lead, .legal p, .facts dd, .plain-list li, .ministry-row p';
   function keepLastWordsTogether() {
     var els = document.querySelectorAll(GLUE);
     for (var i = 0; i < els.length; i++) {
